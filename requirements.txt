@@ -1,0 +1,6 @@
+# Initial scientific-Python dependencies. Confirm actual imports and pin tested versions
+# as the selected scripts are reviewed and made reproducible.
+numpy
+scipy
+matplotlib
+numba
