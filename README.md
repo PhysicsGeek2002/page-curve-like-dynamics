@@ -11,9 +11,11 @@ This repository accompanies my BS–MS thesis in Physics at the **Indian Institu
 The project asks how far Page-curve-like entropy and correlation dynamics extend beyond quantum entanglement. It studies two complementary settings:
 
 1. **Quantum free fermions:** exact microscopic evolution using correlation matrices, compared with a hydrodynamic description based on quasiparticle occupations and Yang–Yang entropy.
-2. **Classical hard-rod gases:** hydrodynamic entropy for point and finite rods, together with microscopic mutual-information calculations for selected classical particle models.
+2. **Classical hard-rod gases:** hydrodynamic entropy for point and finite rods. Unlike the quantum case, the classical entropy also contains an excluded-volume contribution that depends on the local particle density.
 
-The thesis finds that classical hydrodynamic entropy does not generically reproduce non-monotonic quantum-like behaviour; its evolution depends on the initial conditions. For classical hard rods, the particle-number contribution to mutual information exhibits a rise-and-fall profile. This quantity is a lower bound on the full mutual information because the additional conditional-correlation contribution was not evaluated.
+The classical hard-rod hydrodynamic entropy depends strongly on the initial system–reservoir configuration. When the subsystem is initially filled and the reservoir is empty, the subsystem entropy decreases as particles leave. When the subsystem is initially empty and the reservoir is filled, the entropy first increases as particles enter, reaches a maximum, and then decreases as particles leave again. Thus, non-monotonic classical hydrodynamic entropy evolution is possible for suitable initial conditions, but it is not a universal Page curve and is physically distinct from quantum entanglement entropy.
+
+To examine correlations beyond hydrodynamic entropy, the thesis also studies mutual information in classical particle systems. For finite hard rods, the tractable particle-number contribution exhibits a rise-and-fall profile. This contribution, the Shannon entropy of the particle number in the subsystem, is an exact lower bound on the full mutual information; the additional conditional-correlation contribution was not evaluated. The late-time behaviour depends on the system configuration, with the mutual information saturating at a non-zero value in finite systems and decaying to zero in the presence of an infinite reservoir.
 
 ## Repository map
 
