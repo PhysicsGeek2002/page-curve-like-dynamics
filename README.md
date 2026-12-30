@@ -36,7 +36,7 @@ The final dependency list, parameter choices, and run instructions will be docum
 
 ## Repository status
 
-This is the initial repository structure. The chapter outline is based on the thesis; selected scripts and figures are being added and checked progressively. A calculation should be considered reproducible only when its relevant script, dependencies, input parameters, and run instructions have been documented and tested.
+Chapter 2 is now populated with reviewed Python implementations, thesis figures, regenerated plots, regression tests, and reproduction instructions. Chapters 3 and 4 and the supplementary Mathematica material are structured but will be populated and reviewed incrementally. The repository distinguishes original thesis figures from regenerated outputs, and documents the numerical settings and checks carried out for the Chapter 2 scripts.
 
 ## Attribution and use
 
