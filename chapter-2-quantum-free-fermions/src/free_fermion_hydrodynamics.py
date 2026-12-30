@@ -45,64 +45,61 @@ class FreeFermionHydrodynamics:
             raise ValueError(f"Unknown defect type: {self.defect!r}")
         return np.clip(R, 0.0, 1.0), np.clip(T, 0.0, 1.0)
 
-    def occupation(self, x: float, time: float) -> np.ndarray:
-        """Return the phase-space occupation n_t(x,k) at one position."""
-        N = self.params.subsystem_size
-        if time < 0:
-            raise ValueError("time must be non-negative")
-        theta = lambda y: (y > 0.0).astype(float)
-        smax = max(0, int(np.ceil((abs(x) + time + 2 * N) / (2 * N))))
-        n = np.zeros_like(self.k)
-
-        if x > 0:
-            for s in range(smax + 1):
-                window = (
-                    theta(-x - 2*s*N + time*self.sin_k)
-                    - theta(-x - 2*s*N - 2*N + time*self.sin_k)
-                )
-                n += self.T * self.R**s * window
-        else:
-            for s in range(smax + 1):
-                window = (
-                    theta(-x - 2*s*N + time*self.sin_k)
-                    - theta(-x - 2*s*N - 2*N + time*self.sin_k)
-                )
-                n += self.R**s * window
-            for s in range(smax + 1):
-                left = (
-                    theta(x - 2*s*N - time*self.sin_k)
-                    - theta(x - 2*s*N - N - time*self.sin_k)
-                )
-                right = (
-                    theta(-x + 2*s*N + time*self.sin_k)
-                    - theta(-x + 2*s*N - N + time*self.sin_k)
-                )
-                n += self.R**(s + 1) * left + self.R**s * right
-        return np.clip(n, 0.0, 1.0)
-
     def occupation_grid(self, positions: np.ndarray, time: float) -> np.ndarray:
-        """Vectorised occupation over a spatial grid."""
+        """Vectorised occupation n_t(x,k) for a one-dimensional position grid."""
         positions = np.asarray(positions, dtype=float)
         if positions.ndim != 1:
             raise ValueError("positions must be one-dimensional")
-        return np.stack([self.occupation(float(x), time) for x in positions])
+        if time < 0:
+            raise ValueError("time must be non-negative")
+        N = self.params.subsystem_size
+        x = positions[:, None]
+        sk = self.sin_k[None, :]
+        positive = positions > 0.0
+        negative = ~positive
+        smax = max(0, int(np.ceil((np.max(np.abs(positions)) + time + 2*N) / (2*N))))
+        result = np.zeros((positions.size, self.k.size), dtype=float)
+        R, T = self.R[None, :], self.T[None, :]
 
-    def density(self, x: float, time: float) -> float:
-        return float(np.sum(self.occupation(x, time)) * self.dk / (2.0*np.pi))
+        for s in range(smax + 1):
+            window = ((-x - 2*s*N + time*sk) > 0).astype(float) - (
+                (-x - 2*s*N - 2*N + time*sk) > 0
+            ).astype(float)
+            if np.any(positive):
+                result[positive] += T * R**s * window[positive]
+            if np.any(negative):
+                result[negative] += R**s * window[negative]
+
+        for s in range(smax + 1):
+            left = ((x - 2*s*N - time*sk) > 0).astype(float) - (
+                (x - 2*s*N - N - time*sk) > 0
+            ).astype(float)
+            right = ((-x + 2*s*N + time*sk) > 0).astype(float) - (
+                (-x + 2*s*N - N + time*sk) > 0
+            ).astype(float)
+            if np.any(negative):
+                result[negative] += R**(s + 1) * left[negative] + R**s * right[negative]
+        return np.clip(result, 0.0, 1.0)
+
+    def occupation(self, x: float, time: float) -> np.ndarray:
+        return self.occupation_grid(np.array([x], dtype=float), time)[0]
 
     def density_grid(self, positions: np.ndarray, time: float) -> np.ndarray:
         occ = self.occupation_grid(positions, time)
         return np.sum(occ, axis=1) * self.dk / (2.0*np.pi)
+
+    def density(self, x: float, time: float) -> float:
+        return float(self.density_grid(np.array([x]), time)[0])
 
     def current_flux(self, time: float, position: float = 0.0) -> float:
         """Euler-scale particle flux integral v(k) n_t(position,k)."""
         velocity = 2.0 * self.params.hopping * self.sin_k
         return float(np.sum(velocity * self.occupation(position, time)) * self.dk / (2.0*np.pi))
 
-    def entropy_density(self, x: float, time: float) -> float:
-        n = np.clip(self.occupation(x, time), 1e-12, 1.0 - 1e-12)
+    def entropy_density_grid(self, positions: np.ndarray, time: float) -> np.ndarray:
+        n = np.clip(self.occupation_grid(positions, time), 1e-12, 1.0 - 1e-12)
         h = -n*np.log(n) - (1.0-n)*np.log(1.0-n)
-        return float(np.sum(h) * self.dk / (2.0*np.pi))
+        return np.sum(h, axis=1) * self.dk / (2.0*np.pi)
 
     def entropy_regions(
         self, time: float, reservoir_margin: float = 100.0, spatial_step: int = 1
@@ -113,7 +110,7 @@ class FreeFermionHydrodynamics:
         N = self.params.subsystem_size
         xmax = max(1, int(np.ceil(time + reservoir_margin)))
         xs = np.arange(-N, xmax + 1, spatial_step, dtype=float)
-        local_s = np.array([self.entropy_density(float(x), time) for x in xs])
+        local_s = self.entropy_density_grid(xs, time)
         m_sys = (xs >= -N) & (xs <= 0)
         m_res = xs >= 0
         s_sys = float(np.trapezoid(local_s[m_sys], xs[m_sys]))
