@@ -97,7 +97,7 @@ The consolidated microscopic implementation uses the real-symmetric tridiagonal 
 For the correlation-matrix convention used in the code, the current through a nearest-neighbour bond is
 
 $$
-I(t)=2g_{\rm bond}\,\operatorname{Im}C_{0,1}(t),
+I(t)=2g_{\rm bond}\,\mathrm{Im}C_{0,1}(t),
 $$
 
 where $g_{\rm bond}$ is the actual hopping magnitude on that bond. It is $g_c$ for conformal and hopping defects, and remains $g$ for the density defect, whose junction hopping is unchanged.
