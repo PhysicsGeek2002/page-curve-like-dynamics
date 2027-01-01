@@ -9,7 +9,7 @@ The source archive contains 27 Python scripts and 32 PNG figures. Many files are
 | `Conformal Defect (Power law).py`, `Hopping Defect (Power law).py`, `Density Defect (Power law).py`, `Power law decay.py`, and `Log-Log Plot Hopping Defect.py` | `src/plot_power_law_decay.py` | Consolidated into one analysis/plotting pipeline. The thesis's conformal and hopping lines are reference slopes; only the density panel reports a fitted exponent. |
 | `Comparison of Hydrodynamic and Exact Entropy (Conformal).py`, `(Hopping).py`, `(Density).py`, and `Entropy Comparison.py` | `src/compare_microscopic_hydrodynamic_entropy.py` | Consolidated into one script with a shared microscopic solver and GHD implementation. |
 | Exact and GHD density-profile scripts for conformal, hopping, and density defects | `src/plot_density_profiles.py` | Consolidated into one three-defect pipeline. |
-| Exact-current and GHD-current scripts, plus particle-number/current diagnostic scripts | `src/plot_conformal_hydrodynamic_current.py` plus `bond_current` in `src/free_fermion_core.py` | Ancillary diagnostics. Current plots are not part of the main thesis figures 2.2–2.6 supplied for this review. |
+| Exact-current and GHD-current scripts, plus particle-number/current diagnostic scripts | `src/bond_current_series`, `src/plot_density_exact_current.py`, and `src/plot_conformal_hydrodynamic_current.py`; original conformal/hopping exact-current and hopping/density GHD plots remain in the archive | Supplementary current diagnostics. The current-dynamics section distinguishes exact bond currents from GHD flux/continuity currents. |
 
 ## Specific issue found
 

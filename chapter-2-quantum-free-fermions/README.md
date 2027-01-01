@@ -121,6 +121,7 @@ The consolidated source code is in `src/`:
 - `plot_power_law_decay.py` — late-time entropy-decay analysis.
 - `compare_microscopic_hydrodynamic_entropy.py` — exact versus hydrodynamic entropy.
 - `plot_conformal_hydrodynamic_current.py` — supplementary conformal-defect GHD current.
+- `plot_density_exact_current.py` — corrected exact density-defect junction current.
 
 Install dependencies and run the regression tests from this directory:
 

@@ -6,8 +6,8 @@ junction hopping. Therefore the current prefactor is 2*g, not 2*g_c.
 Run from the Chapter 2 directory:
     python src/plot_density_exact_current.py
 
-The corrected two-panel figure is written to
-current-dynamics/figures/generated/.
+The corrected full-resolution PDF and PNG are written to
+current-dynamics/figures/exact/.
 """
 
 from __future__ import annotations
@@ -33,7 +33,7 @@ OUTPUT_DIR = (
     Path(__file__).resolve().parents[1]
     / "current-dynamics"
     / "figures"
-    / "generated"
+    / "exact"
 )
 
 

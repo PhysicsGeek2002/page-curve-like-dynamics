@@ -26,15 +26,15 @@ The hopping-defect source script applies an 11-point moving average to the oscil
 
 ### Density defect — corrected bond prefactor
 
-![Corrected exact current for the density defect](figures/exact/density-current-exact-corrected.jpg)
-
 The density-defect exact current uses $2g$, not $2g_c$, because its junction bond remains $-g$. The older archived script used the wrong prefactor. The corrected marker-based plot preserves the late-time sampling used to display the oscillatory data.
 
-The corrected plot can be reproduced with:
+Generate the corrected full-resolution PDF and PNG with:
 
 ~~~bash
 python src/plot_density_exact_current.py
 ~~~
+
+The script writes `density-current-exact-corrected.pdf` and `density-current-exact-corrected.png` into `current-dynamics/figures/exact/`. The PNG can then be committed alongside the original conformal and hopping current figures.
 
 ### Hydrodynamic current
 
