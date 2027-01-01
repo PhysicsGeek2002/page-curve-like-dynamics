@@ -1,11 +1,13 @@
-"""Reproduce the Chapter 2 late-time entropy-decay plots.
+"""Optional consolidated diagnostic for late-time entropy decay.
 
-The script generates the three individual defect panels and a combined
-comparison.  The conformal and hopping dashed lines are reference slopes,
-not unconstrained regression fits.  For the density defect, the baseline is
-estimated from an S_inf + A t^(-1/3) fit before a second log-log slope fit.
-That second slope is therefore a two-stage, exponent-informed finite-window
-estimate, not a wholly unconstrained determination of the asymptotic exponent.
+This script is not the pipeline used to produce thesis Figure 2.5. It uses a
+separate diagnostic window (300 < t < 1800), reference-slope guides for the
+conformal and hopping defects, and an exponent-informed two-stage baseline
+and slope estimate for the density defect. Its generated plots are exploratory
+outputs and are not substitutes for the original thesis panels or fit.
+
+The original thesis exports are in entropy-decay/figures/thesis/. The original
+per-defect scripts are preserved in archive/original_scripts/.
 
 Run from this directory or any working directory:
     python plot_power_law_decay.py

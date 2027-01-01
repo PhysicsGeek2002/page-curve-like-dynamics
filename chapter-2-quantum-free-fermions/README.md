@@ -58,7 +58,7 @@ The exact subsystem entropy is compared with the subsystem and reservoir Yang–
 
 ## Current dynamics
 
-Original GHD current plots are available for all three defects, showing the Page-time plateau and defect-dependent late-time decay. The current convention and original figures are documented in [Current dynamics](current-dynamics/README.md).
+Exact microscopic and GHD current plots are collected for all three defects, showing the Page-time plateau and defect-dependent late-time decay. The current convention and reproduction instructions are documented in [Current dynamics](current-dynamics/README.md).
 
 ## Model and numerical method
 
@@ -118,9 +118,10 @@ The consolidated source code is in `src/`:
 - `free_fermion_core.py` — defect Hamiltonians, tridiagonal diagonalization, microscopic entropy, junction current, and Page-time scale.
 - `free_fermion_hydrodynamics.py` — defect scattering probabilities, GHD occupations, density, Yang–Yang entropy, and flux current.
 - `plot_density_profiles.py` — density profiles for all three defects.
-- `plot_power_law_decay.py` — late-time entropy-decay analysis.
+- `plot_power_law_decay.py` — optional consolidated entropy-decay diagnostic; not the thesis Figure 2.5 fitting pipeline.
 - `compare_microscopic_hydrodynamic_entropy.py` — exact versus hydrodynamic entropy.
 - `plot_conformal_hydrodynamic_current.py` — supplementary conformal-defect GHD current.
+- `plot_density_exact_current.py` — corrected exact density-defect junction current.
 - `plot_density_exact_current.py` — corrected exact density-defect junction current.
 
 Install dependencies and run the regression tests from this directory:

@@ -31,10 +31,16 @@ class FreeFermionHydrodynamics:
             R = np.full_like(self.k, 1.0 - lam**2)
             T = np.full_like(self.k, lam**2)
         elif self.defect == "hopping":
-            lam2 = lam**2
-            denominator = lam**4 + 1.0 - 2.0 * lam2 * np.cos(2.0 * self.k)
-            R = (lam2 - 1.0) ** 2 / denominator
-            T = 1.0 - R
+            if lam == 1.0:
+                # The junction bond equals the bulk hopping: there is no
+                # defect and the analytic scattering limit is R=0, T=1.
+                R = np.zeros_like(self.k)
+                T = np.ones_like(self.k)
+            else:
+                lam2 = lam**2
+                denominator = lam**4 + 1.0 - 2.0 * lam2 * np.cos(2.0 * self.k)
+                R = (lam2 - 1.0) ** 2 / denominator
+                T = 1.0 - R
         elif self.defect == "density":
             lam2 = lam**2
             numerator = lam2 * (lam - 2.0 * np.cos(self.k)) ** 2

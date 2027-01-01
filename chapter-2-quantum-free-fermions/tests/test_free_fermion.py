@@ -19,6 +19,8 @@ from free_fermion_core import (  # noqa: E402
     page_time,
 )
 from free_fermion_hydrodynamics import FreeFermionHydrodynamics  # noqa: E402
+
+
 def small_parameters() -> FreeFermionParameters:
     return FreeFermionParameters(
         subsystem_size=8,
@@ -190,4 +192,17 @@ def test_exact_bond_current_series_matches_dense_correlation_for_all_defects() -
         )
         assert np.array_equal(returned_times, times)
         assert np.allclose(actual, expected, rtol=1e-11, atol=1e-11)
+
+def test_hopping_defect_no_defect_limit_is_finite() -> None:
+    params = FreeFermionParameters(
+        subsystem_size=8,
+        reservoir_size=24,
+        hopping=0.5,
+        defect_ratio=1.0,
+    )
+    hydro = FreeFermionHydrodynamics("hopping", params, momentum_points=512)
+    assert np.all(np.isfinite(hydro.R))
+    assert np.all(np.isfinite(hydro.T))
+    assert np.allclose(hydro.R, 0.0, atol=0.0)
+    assert np.allclose(hydro.T, 1.0, atol=0.0)
 
