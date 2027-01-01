@@ -26,6 +26,8 @@ The hopping-defect source script applies an 11-point moving average to the oscil
 
 ### Density defect — corrected bond prefactor
 
+![Corrected exact current for the density defect](figures/exact/density-current-exact-corrected.jpg)
+
 The density-defect exact current uses $2g$, not $2g_c$, because its junction bond remains $-g$. The older archived script used the wrong prefactor. The corrected marker-based plot preserves the late-time sampling used to display the oscillatory data.
 
 Generate the corrected full-resolution PDF and PNG with:
