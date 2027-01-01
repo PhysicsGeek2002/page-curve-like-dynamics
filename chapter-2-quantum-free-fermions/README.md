@@ -122,7 +122,6 @@ The consolidated source code is in `src/`:
 - `compare_microscopic_hydrodynamic_entropy.py` — exact versus hydrodynamic entropy.
 - `plot_conformal_hydrodynamic_current.py` — supplementary conformal-defect GHD current.
 - `plot_density_exact_current.py` — corrected exact density-defect junction current.
-- `plot_density_exact_current.py` — corrected exact density-defect junction current.
 
 Install dependencies and run the regression tests from this directory:
 
@@ -131,7 +130,7 @@ python -m pip install -r requirements-chapter2.txt
 python -m pytest -q tests
 ```
 
-The original thesis plots shown above are kept separate from locally regenerated outputs. Running a plotting script writes new files under a `figures/generated/` directory; these generated files are intentionally excluded from the public repository so that the thesis exports remain the displayed reference figures.
+The original thesis plots shown above are kept separate from locally regenerated outputs. Most optional plotting scripts write to a `figures/generated/` directory, which is excluded from the public repository. The corrected density-defect exact-current script writes its reproducible PDF and PNG to `current-dynamics/figures/exact/`, where the generated figure can be reviewed and committed.
 
 ## Research context
 
