@@ -159,6 +159,54 @@ def bond_current(c_ij: complex, hopping: float) -> float:
     return float(2.0 * hopping * np.imag(c_ij))
 
 
+
+
+def bond_current_series(
+    defect: Defect,
+    params: FreeFermionParameters,
+    times: np.ndarray,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Compute the exact microscopic current through the defect bond.
+
+    The initially occupied subsystem consists of the first N sites. If U
+    diagonalizes the single-particle Hamiltonian, define the amplitudes from
+    each junction site into the initially occupied subspace by
+
+        W_i,a(t) = sum_m U[i,m] exp(i E_m t) U[a,m]^*.
+
+    Then C[i,j](t) = sum_a W_i,a(t) W_j,a(t)^*. This evaluates the required
+    off-diagonal correlation-matrix element without constructing the full
+    time-dependent correlation matrix.
+
+    The prefactor uses the actual junction-bond hopping: g_c for conformal
+    and hopping defects, and bulk g for the density defect, whose junction
+    hopping is unchanged.
+    """
+    times = np.asarray(times, dtype=float)
+    if times.ndim != 1 or times.size == 0:
+        raise ValueError("times must be a non-empty one-dimensional array")
+    if np.any(times < 0):
+        raise ValueError("times must be non-negative")
+
+    energies, eigenvectors = diagonalize_defect(defect, params)
+    occupied = eigenvectors[: params.subsystem_size, :]
+    occupied_h = occupied.conj().T
+    left_row = eigenvectors[params.subsystem_size - 1, :]
+    right_row = eigenvectors[params.subsystem_size, :]
+    junction_hopping = (
+        params.hopping if defect == "density" else params.defect_coupling
+    )
+
+    current = np.empty(times.size, dtype=float)
+    for index, time in enumerate(times):
+        phase = np.exp(1j * energies * float(time))
+        left_amplitudes = (left_row * phase) @ occupied_h
+        right_amplitudes = (right_row * phase) @ occupied_h
+        c_ij = np.dot(left_amplitudes, right_amplitudes.conj())
+        current[index] = bond_current(c_ij, junction_hopping)
+
+    return times, current
+
 def page_time(defect: Defect, params: FreeFermionParameters) -> float:
     """Return the ballistic Page-time scale used to mark the plots.
 

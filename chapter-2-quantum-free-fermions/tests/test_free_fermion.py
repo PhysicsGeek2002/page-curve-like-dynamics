@@ -12,6 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from free_fermion_core import (  # noqa: E402
     FreeFermionParameters,
     bond_current,
+    bond_current_series,
     diagonalize_defect,
     entanglement_entropy,
     hamiltonian_bands,
@@ -167,3 +168,26 @@ def test_hydrodynamic_transport_scales_with_bulk_group_velocity() -> None:
     n_g05 = hydro_g05.occupation_grid(positions, time=2.0)
     n_g04 = hydro_g04.occupation_grid(positions, time=2.5)
     assert np.allclose(n_g05, n_g04, atol=1e-12)
+
+def test_exact_bond_current_series_matches_dense_correlation_for_all_defects() -> None:
+    params = small_parameters()
+    times = np.array([0.0, 0.37, 1.7, 3.4])
+    n = params.subsystem_size
+
+    for defect in ("conformal", "hopping", "density"):
+        returned_times, actual = bond_current_series(defect, params, times)
+        junction_hopping = (
+            params.hopping if defect == "density" else params.defect_coupling
+        )
+        expected = np.array(
+            [
+                bond_current(
+                    dense_correlation(defect, params, float(time))[n - 1, n],
+                    junction_hopping,
+                )
+                for time in times
+            ]
+        )
+        assert np.array_equal(returned_times, times)
+        assert np.allclose(actual, expected, rtol=1e-11, atol=1e-11)
+
