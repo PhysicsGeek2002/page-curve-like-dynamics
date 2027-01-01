@@ -1,15 +1,11 @@
-# Density profiles
+# Density profiles — Figures 2.2–2.4
 
-This section compares the exact microscopic density profiles from the free-fermion correlation matrix with the Euler-scale GHD prediction for the conformal, hopping, and density defects.
+This section contains the **original thesis figure exports** for the exact microscopic density profiles and their Euler-scale GHD predictions. Each defect has separate exact and hydrodynamic exports in \`figures/thesis/\` as vector PDFs and PNG previews.
 
-The thesis PDFs and their PNG previews are retained in `figures/thesis/`. The available generated outputs are in `figures/generated/`. These are two-panel plots: exact microscopic density on the left and the hydrodynamic prediction on the right.
+- Figure 2.2: conformal defect.
+- Figure 2.3: hopping defect.
+- Figure 2.4: density defect.
 
-The microscopic curves retain coherent oscillatory structures; these are absent from GHD because the hydrodynamic description is coarse-grained at the Euler scale. The broad density fronts and their propagation are reproduced well.
+The microscopic curves retain coherent oscillations and interference near the reflecting boundary. These are smoothed out in the Euler-scale hydrodynamic description, which captures the broad density profiles and ballistic fronts.
 
-Run from the Chapter 2 directory:
-
-```bash
-python src/plot_density_profiles.py
-```
-
-The default times are \(t=40,80,120,160,200,300\), with the reference system size and defect strength from the thesis.
+The source script \`src/plot_density_profiles.py\` can generate new comparison plots locally. Those generated outputs are not substituted for the thesis exports shown in this repository.

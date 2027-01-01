@@ -1,13 +1,11 @@
-# Microscopic versus hydrodynamic entropy
+# Microscopic versus hydrodynamic entropy — Figure 2.6
 
-This section compares the exact subsystem von Neumann entropy from the fermionic correlation matrix with the GHD Yang–Yang entropy integrated over the subsystem and reservoir.
+This section contains the original thesis figure previews for the comparison between the exact subsystem von Neumann entropy and the subsystem and reservoir Yang–Yang entropies obtained from GHD.
 
-The thesis figure previews are preserved in `figures/thesis/`. Available generated PDF plots and lightweight JPEG previews are in `figures/generated/`.
+The three original panels are stored in \`figures/thesis/\`:
 
-The consolidated script defaults to 1,024 momentum points and a spatial integration step of 2. These are numerical-resolution settings, not model parameters. Increase `MOMENTUM_POINTS` and reduce `SPATIAL_STEP` in `src/compare_microscopic_hydrodynamic_entropy.py` for a higher-resolution run.
+- Figure 2.6(a): conformal defect.
+- Figure 2.6(b): hopping defect.
+- Figure 2.6(c): density defect.
 
-Run from the Chapter 2 directory:
-
-```bash
-python src/compare_microscopic_hydrodynamic_entropy.py
-```
+The consolidated source script \`src/compare_microscopic_hydrodynamic_entropy.py\` is retained to make the calculation accessible. Any newly generated outputs are separate from the thesis exports displayed here.

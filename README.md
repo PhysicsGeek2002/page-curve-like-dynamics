@@ -36,7 +36,7 @@ The final dependency list, parameter choices, and run instructions will be docum
 
 ## Repository status
 
-Chapter 2 is now populated with reviewed Python implementations, thesis figures, regenerated plots, regression tests, and reproduction instructions. Chapters 3 and 4 and the supplementary Mathematica material are structured but will be populated and reviewed incrementally. The repository distinguishes original thesis figures from regenerated outputs, and documents the numerical settings and checks carried out for the Chapter 2 scripts.
+Chapter 2 is populated with consolidated Python implementations, original thesis figure exports, archived source material, regression tests, and reproduction instructions. Newly generated plotting outputs are kept local and are not presented as thesis figures. Chapters 3 and 4 and the supplementary Mathematica material remain works in progress and will be improved incrementally.
 
 ## Attribution and use
 

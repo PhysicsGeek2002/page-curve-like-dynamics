@@ -1,21 +1,16 @@
-# Late-time entanglement-entropy decay
+# Late-time entanglement-entropy decay — Figure 2.5
 
-This section contains the three-defect comparison of the late-time microscopic entanglement entropy. The reference behaviours reported in the thesis are
+The three files in \`figures/thesis/\` are the original thesis exports for the conformal, hopping, and density defects. They are the reference plots for this section.
 
-\[
-\Delta S(t)=S(t)-S_\infty\sim t^{-\alpha},
-\qquad
-\alpha\simeq 1,\;\frac12,\;\frac13
-\]
+The thesis discusses the late-time scaling
 
-for the conformal, hopping, and density defects, respectively.
+$$
+S(t)-S_\infty\sim t^{-\alpha},
+\qquad \alpha\simeq 1,\;\frac12,\;\frac13,
+$$
 
-The `thesis/` directory preserves the original vector PDFs and PNG previews. The `generated/` directory contains available output figures from the consolidated script, together with a machine-readable analysis summary. PDF outputs are vector figures; JPEG files are lightweight previews.
+for the conformal, hopping, and density defects, respectively. The conformal and hopping panels show reference slopes. The density-defect panel displays the fitted exponent $0.331$ reported in the thesis.
 
-**Interpretation of the guides and fit:** the conformal and hopping dashed lines are reference slopes, not unconstrained regression fits. For the density defect, the script first estimates the baseline by fitting \(S(t)=S_\infty+A t^{-1/3}\) over an intermediate post-Page-time window and then fits a log-log slope over \(300<t<1800\). The stored run gives an apparent slope of 0.3346 and the thesis labels its corresponding fit as 0.331. Because the baseline stage assumes the reference exponent \(1/3\), the reported slope is a two-stage, exponent-informed finite-window estimate, not a wholly unconstrained asymptotic measurement. The fitted intercept (-0.431938 in the supplied run) is not a validated physical asymptotic entropy. A separate bound-state diagnostic is documented in [`../docs/density-defect-bound-state.md`](../../docs/density-defect-bound-state.md).
+For the reference parameters, the Page-time scale is $t_P=2N=160$. The power-law behaviour is discussed for the post-Page-time regime. This repository preserves the original panels and does not replace them with a new combined plot or a different fitting window.
 
-Run from the Chapter 2 directory:
-
-```bash
-python src/plot_power_law_decay.py
-```
+The consolidated source script \`src/plot_power_law_decay.py\` is retained as an optional numerical implementation. Its generated outputs are local diagnostics, not replacements for the original thesis plots.

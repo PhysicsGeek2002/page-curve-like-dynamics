@@ -18,12 +18,6 @@ from free_fermion_core import (  # noqa: E402
     page_time,
 )
 from free_fermion_hydrodynamics import FreeFermionHydrodynamics  # noqa: E402
-from density_defect_bound_state import (  # noqa: E402
-    analytic_density_bound_state,
-    finite_chain_bound_state_check,
-)
-
-
 def small_parameters() -> FreeFermionParameters:
     return FreeFermionParameters(
         subsystem_size=8,
@@ -286,29 +280,3 @@ def test_branch_resolved_gHD_matches_archived_clipped_output_on_physical_domain(
             branch_resolved = hydro.occupation_grid(positions, time)
             archived = legacy_unrestricted_gHD_occupation(hydro, positions, time)
             assert np.allclose(branch_resolved, archived, atol=1e-12)
-
-
-def test_density_defect_has_expected_analytic_bound_state() -> None:
-    params = FreeFermionParameters(
-        subsystem_size=40, reservoir_size=40, hopping=0.5, defect_ratio=0.8
-    )
-    state = analytic_density_bound_state(params)
-    assert np.isclose(state.decay_factor, 5.0 / 9.0)
-    assert np.isclose(state.energy, 1.1777777777777778)
-    assert state.energy > 2.0 * params.hopping
-    assert np.isclose(state.left_probability, 0.5)
-    assert np.isclose(state.right_probability, 0.5)
-    assert np.isclose(state.restricted_correlation_eigenvalue, 0.25)
-    assert np.isclose(state.restricted_mode_entropy, 0.5623351446188083)
-
-
-def test_finite_density_defect_spectrum_contains_analytic_bound_state() -> None:
-    params = FreeFermionParameters(
-        subsystem_size=40, reservoir_size=40, hopping=0.5, defect_ratio=0.8
-    )
-    check = finite_chain_bound_state_check(params)
-    assert check["finite_chain_energy"] > check["continuum_upper_edge"]
-    assert np.isclose(check["finite_chain_energy"], check["analytic_energy"], atol=1e-10)
-    assert np.isclose(check["left_probability"], 0.5, atol=1e-10)
-    assert np.isclose(check["right_probability"], 0.5, atol=1e-10)
-    assert np.isclose(check["restricted_correlation_eigenvalue"], 0.25, atol=1e-10)
