@@ -8,7 +8,7 @@ Three junction defects are considered:
 - **Hopping defect:** only the junction hopping is changed, producing momentum-dependent scattering.
 - **Density defect:** equal on-site potentials are added to the two junction sites while the junction hopping remains equal to the bulk value.
 
-The figures displayed below are the **original figure exports used in the thesis**. They are not replaced by newly consolidated plotting-script outputs. The corresponding PDF files are available alongside the PNG previews in the \`figures/thesis/\` directories.
+The figures displayed below are the **original figure exports used in the thesis**. They are not replaced by newly consolidated plotting-script outputs. The corresponding PDF files are available alongside the PNG previews in the `figures/thesis/` directories.
 
 ## Density profiles — Figures 2.2–2.4
 
@@ -58,7 +58,7 @@ The exact subsystem entropy is compared with the subsystem and reservoir Yang–
 
 ## Supplementary current calculation
 
-The thesis figure materials also include the conformal-defect GHD current plot. Its original export is retained in \`current-dynamics/figures/thesis/\`.
+The thesis figure materials also include the conformal-defect GHD current plot. Its original export is retained in `current-dynamics/figures/thesis/`.
 
 ![Original conformal-defect GHD current](current-dynamics/figures/thesis/conformal-current-flux-ghd.png)
 
@@ -90,7 +90,7 @@ $$
 
 with reflection and transmission at the defect. The Yang–Yang entropy density is integrated over position and momentum to obtain the subsystem and reservoir hydrodynamic entropies.
 
-The consolidated microscopic implementation uses the real-symmetric tridiagonal Hamiltonian structure (\`scipy.linalg.eigh_tridiagonal\`). For an initially filled subsystem and empty reservoir, the restricted correlation matrix can be evaluated from the subsystem block of the single-particle propagator, avoiding repeated evolution of the full dense correlation matrix.
+The consolidated microscopic implementation uses the real-symmetric tridiagonal Hamiltonian structure (`scipy.linalg.eigh_tridiagonal`). For an initially filled subsystem and empty reservoir, the restricted correlation matrix can be evaluated from the subsystem block of the single-particle propagator, avoiding repeated evolution of the full dense correlation matrix.
 
 ### Junction current
 
@@ -114,23 +114,23 @@ where $g_{\rm bond}$ is the actual hopping magnitude on that bond. It is $g_c$ f
 
 ## Code and reproduction
 
-The consolidated source code is in \`src/\`:
+The consolidated source code is in `src/`:
 
-- \`free_fermion_core.py\` — defect Hamiltonians, tridiagonal diagonalization, microscopic entropy, junction current, and Page-time scale.
-- \`free_fermion_hydrodynamics.py\` — defect scattering probabilities, GHD occupations, density, Yang–Yang entropy, and flux current.
-- \`plot_density_profiles.py\` — density profiles for all three defects.
-- \`plot_power_law_decay.py\` — late-time entropy-decay analysis.
-- \`compare_microscopic_hydrodynamic_entropy.py\` — exact versus hydrodynamic entropy.
-- \`plot_conformal_hydrodynamic_current.py\` — supplementary conformal-defect GHD current.
+- `free_fermion_core.py` — defect Hamiltonians, tridiagonal diagonalization, microscopic entropy, junction current, and Page-time scale.
+- `free_fermion_hydrodynamics.py` — defect scattering probabilities, GHD occupations, density, Yang–Yang entropy, and flux current.
+- `plot_density_profiles.py` — density profiles for all three defects.
+- `plot_power_law_decay.py` — late-time entropy-decay analysis.
+- `compare_microscopic_hydrodynamic_entropy.py` — exact versus hydrodynamic entropy.
+- `plot_conformal_hydrodynamic_current.py` — supplementary conformal-defect GHD current.
 
 Install dependencies and run the regression tests from this directory:
 
-\`\`\`bash
+```bash
 python -m pip install -r requirements-chapter2.txt
 python -m pytest -q tests
-\`\`\`
+```
 
-The original thesis plots shown above are kept separate from locally regenerated outputs. Running a plotting script writes new files under a \`figures/generated/\` directory; these generated files are intentionally excluded from the public repository so that the thesis exports remain the displayed reference figures.
+The original thesis plots shown above are kept separate from locally regenerated outputs. Running a plotting script writes new files under a `figures/generated/` directory; these generated files are intentionally excluded from the public repository so that the thesis exports remain the displayed reference figures.
 
 ## Research context
 
