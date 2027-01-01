@@ -2,8 +2,12 @@
 
 This section compares the exact subsystem von Neumann entropy from the fermionic correlation matrix with the GHD Yang–Yang entropy integrated over the subsystem and reservoir.
 
-Thesis figures are preserved in `figures/thesis/`; regenerated PDF figures and JPEG previews are in `figures/generated/`.
+The thesis figure previews are preserved in `figures/thesis/`. Available generated PDF plots and lightweight JPEG previews are in `figures/generated/`.
 
-The reproduction defaults to 1,024 momentum points and a spatial integration step of 2. This setting was compared against 4,096 momentum points and unit spatial spacing at \(t=160,500,1020\); the relative differences in subsystem and reservoir entropy were below 0.12% for all three defects.
+The consolidated script defaults to 1,024 momentum points and a spatial integration step of 2. These are numerical-resolution settings, not model parameters. Increase `MOMENTUM_POINTS` and reduce `SPATIAL_STEP` in `src/compare_microscopic_hydrodynamic_entropy.py` for a higher-resolution run.
 
-Run from the Chapter 2 directory: `python src/compare_microscopic_hydrodynamic_entropy.py`.
+Run from the Chapter 2 directory:
+
+```bash
+python src/compare_microscopic_hydrodynamic_entropy.py
+```

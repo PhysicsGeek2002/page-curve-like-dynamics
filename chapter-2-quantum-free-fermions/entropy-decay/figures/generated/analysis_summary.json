@@ -1,0 +1,48 @@
+{
+  "conformal": {
+    "page_time": 160.0,
+    "baseline_estimate": 4.698817000208331,
+    "reference_exponent": 1.0,
+    "fitted_exponent": null,
+    "fit_window": [
+      300.0,
+      1800.0
+    ],
+    "baseline_method": "late-time tail average before first non-decrease",
+    "fit_interpretation": "reference slope only; not an unconstrained fit",
+    "baseline_fit_window": null,
+    "baseline_reference_exponent_assumed": null
+  },
+  "hopping": {
+    "page_time": 160.0,
+    "baseline_estimate": 5.2753882566796335,
+    "reference_exponent": 0.5,
+    "fitted_exponent": null,
+    "fit_window": [
+      300.0,
+      1800.0
+    ],
+    "baseline_method": "late-time tail average before first non-decrease",
+    "fit_interpretation": "reference slope only; not an unconstrained fit",
+    "baseline_fit_window": null,
+    "baseline_reference_exponent_assumed": null
+  },
+  "density": {
+    "page_time": 160.0,
+    "baseline_estimate": -0.4319383732168512,
+    "reference_exponent": 0.3333333333333333,
+    "fitted_exponent": 0.33464079669588415,
+    "fit_window": [
+      300.0,
+      1800.0
+    ],
+    "baseline_method": "finite-window intercept from S_inf + A t^(-1/3) over 727.48 < t < 2570.71; not an independently validated physical asymptote",
+    "fit_interpretation": "two-stage finite-window log-log slope over 300 < t < 1800 after exponent-informed baseline subtraction; not a wholly unconstrained asymptotic fit",
+    "baseline_fit_window": [
+      727.4844844844845,
+      2570.713713713714
+    ],
+    "baseline_reference_exponent_assumed": 0.3333333333333333,
+    "baseline_is_validated_physical_asymptote": false
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "parameters": {
+    "subsystem_size": 80,
+    "reservoir_size": 8192,
+    "hopping": 0.5,
+    "defect_ratio": 0.8,
+    "defect_coupling": 0.4,
+    "momentum_points": 1024,
+    "spatial_step": 4,
+    "times": [
+      3000.0,
+      5000.0,
+      7000.0
+    ]
+  },
+  "analytic_bound_state": {
+    "decay_factor": 0.5555555555555556,
+    "energy": 1.1777777777777776,
+    "left_probability": 0.5,
+    "right_probability": 0.5,
+    "initial_mode_occupation": 0.5,
+    "restricted_correlation_eigenvalue": 0.25,
+    "restricted_mode_entropy": 0.5623351446188083,
+    "interpretation": "Standalone entropy of the rank-one bound-only correlation contribution; not assumed additive with continuum entropy."
+  },
+  "finite_chain_spectral_check": {
+    "finite_chain_energy": 1.177777777777777,
+    "continuum_upper_edge": 1.0,
+    "analytic_energy": 1.1777777777777776,
+    "left_probability": 0.4999999999999988,
+    "right_probability": 0.500000000000001,
+    "analytic_left_probability": 0.5,
+    "analytic_right_probability": 0.5,
+    "restricted_correlation_eigenvalue": 0.2499999999999994,
+    "analytic_restricted_correlation_eigenvalue": 0.25,
+    "bound_state_index": 8271.0
+  },
+  "results": [
+    {
+      "time": 3000.0,
+      "exact_full_entropy": 10.386900673706966,
+      "microscopic_continuum_only_entropy": 9.858017795979935,
+      "bound_only_entropy": 0.562335144645063,
+      "continuum_plus_bound_entropy": 10.420352940624998,
+      "entropy_nonadditivity_residual": -0.03345226691803116,
+      "finite_time_ghd_entropy": 9.772220964491103,
+      "exact_minus_ghd_gap": 0.6146797092158636,
+      "gap_minus_bound_only_entropy": 0.052344564597055276,
+      "bound_entropy_fraction_of_exact_ghd_gap": 0.9148425369956813,
+      "microscopic_continuum_minus_ghd": 0.08579683148883177
+    },
+    {
+      "time": 5000.0,
+      "exact_full_entropy": 8.776874329907015,
+      "microscopic_continuum_only_entropy": 8.238172459369913,
+      "bound_only_entropy": 0.562335144645063,
+      "continuum_plus_bound_entropy": 8.800507604014976,
+      "entropy_nonadditivity_residual": -0.023633274107961344,
+      "finite_time_ghd_entropy": 8.170166690036677,
+      "exact_minus_ghd_gap": 0.6067076398703382,
+      "gap_minus_bound_only_entropy": 0.044372495251529864,
+      "bound_entropy_fraction_of_exact_ghd_gap": 0.9268634638241693,
+      "microscopic_continuum_minus_ghd": 0.06800576933323654
+    },
+    {
+      "time": 7000.0,
+      "exact_full_entropy": 7.881811028222229,
+      "microscopic_continuum_only_entropy": 7.329787541008214,
+      "bound_only_entropy": 0.562335144645063,
+      "continuum_plus_bound_entropy": 7.892122685653277,
+      "entropy_nonadditivity_residual": -0.010311657431047894,
+      "finite_time_ghd_entropy": 7.271063269692506,
+      "exact_minus_ghd_gap": 0.6107477585297225,
+      "gap_minus_bound_only_entropy": 0.048412613910914226,
+      "bound_entropy_fraction_of_exact_ghd_gap": 0.9207322282648079,
+      "microscopic_continuum_minus_ghd": 0.058724271315707455
+    }
+  ],
+  "limitations": [
+    "The entropy is nonlinear, so full entropy is not exactly the sum of continuum-only and bound-only entropies.",
+    "The finite-time GHD expression contains propagating scattering modes and does not explicitly include the isolated bound state.",
+    "The finite-reservoir times are chosen below the first return from the far reservoir boundary; they do not establish the strict infinite-time limit.",
+    "The remaining continuum/GHD difference is not assigned to a single cause in this diagnostic."
+  ]
+}
