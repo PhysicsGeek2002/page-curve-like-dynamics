@@ -58,3 +58,16 @@ Log-Log Scale Current vs time Hopping (GHD).py
 Particle Number vs time Conformal Defect.py
 Power law decay.py
 ```
+
+## Current calculations and junction-bond convention
+
+For the exact microscopic current, the bond formula uses the hopping magnitude on the actual junction bond:
+$$
+I(t)=2g_{\mathrm{bond}}\,\mathrm{Im}\,C_{0,1}(t).
+$$
+Thus $g_{\mathrm{bond}}=g_c$ for conformal and hopping defects, but $g_{\mathrm{bond}}=g$ for the density defect because its junction hopping is unchanged and only the two on-site potentials are modified.
+
+The original hopping-defect exact-current script uses the correct $2g_c$ prefactor. It applies an 11-point moving average to the oscillatory microscopic data for its line plot.
+
+There are two density-defect exact-current scripts with different conventions. The earlier density-defect exact-current script incorrectly multiplies by $2g_c$, even though its Hamiltonian leaves the junction bond at $-g$. Its output marker plot therefore has the wrong overall amplitude by the factor $g_c/g=\lambda$. The later density-defect all-time script correctly uses $2g$ and separates the early-time plateau from the late-time log-log marker plot. The marker-only presentation is intentional: it avoids drawing misleading connecting lines through oscillatory data. Use the latter script as the corrected original density-current calculation.
+

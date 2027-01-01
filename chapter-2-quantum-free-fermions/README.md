@@ -56,11 +56,9 @@ The exact subsystem entropy is compared with the subsystem and reservoir Yang–
 |:--:|:--:|:--:|
 | ![Figure 2.6a: conformal entropy comparison](microscopic-vs-hydrodynamic/figures/thesis/figure-2.6a-conformal.png) | ![Figure 2.6b: hopping entropy comparison](microscopic-vs-hydrodynamic/figures/thesis/figure-2.6b-hopping.png) | ![Figure 2.6c: density entropy comparison](microscopic-vs-hydrodynamic/figures/thesis/figure-2.6c-density.png) |
 
-## Supplementary current calculation
+## Current dynamics
 
-The thesis figure materials also include the conformal-defect GHD current plot. Its original export is retained in `current-dynamics/figures/thesis/`.
-
-![Original conformal-defect GHD current](current-dynamics/figures/thesis/conformal-current-flux-ghd.png)
+Original GHD current plots are available for all three defects, showing the Page-time plateau and defect-dependent late-time decay. The current convention and original figures are documented in [Current dynamics](current-dynamics/README.md).
 
 ## Model and numerical method
 
@@ -108,7 +106,8 @@ where $g_{\rm bond}$ is the actual hopping magnitude on that bond. It is $g_c$ f
 |---|---:|
 | Subsystem size $N$ | 80 |
 | Reservoir size $N_b$ | 4096 |
-| Bulk hopping $g$ | 0.5 |
+| Bulk hopping $g$ | 0.5 — uniform nearest-neighbour hopping away from the defect |
+| Defect scale $g_c$ | 0.4 — junction hopping for conformal/hopping defects; on-site potential for the density defect |
 | Defect ratio $\lambda=g_c/g$ | 0.8 |
 | Density-profile times | 40, 80, 120, 160, 200, 300 |
 
