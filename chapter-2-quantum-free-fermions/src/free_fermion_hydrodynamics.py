@@ -87,23 +87,14 @@ class FreeFermionHydrodynamics:
         T = self.T[None, :]
         displacement = ballistic_distance * sin_k
 
-        # Equations for x<0 are branch-resolved: the first image sum applies
-        # to k>0, while the two reflected contributions apply to k<0.
-        # Assign the measure-zero k=0 grid point to the k>=0 branch.
-        negative_position_indices = np.flatnonzero(negative)
-        nonnegative_k_indices = np.flatnonzero(self.k >= 0.0)
-        negative_k_indices = np.flatnonzero(self.k < 0.0)
-
         for s in range(s_max + 1):
             window = ((-x - 2 * s * N + displacement) > 0.0).astype(float) - (
                 (-x - 2 * s * N - 2 * N + displacement) > 0.0
             ).astype(float)
             if np.any(positive):
                 result[positive] += T * R**s * window[positive]
-            if negative_position_indices.size and nonnegative_k_indices.size:
-                result[np.ix_(negative_position_indices, nonnegative_k_indices)] += (
-                    R**s * window
-                )[np.ix_(negative_position_indices, nonnegative_k_indices)]
+            if np.any(negative):
+                result[negative] += R**s * window[negative]
 
         for s in range(s_max + 1):
             left_window = ((x - 2 * s * N - displacement) > 0.0).astype(float) - (
@@ -112,14 +103,10 @@ class FreeFermionHydrodynamics:
             right_window = ((-x + 2 * s * N + displacement) > 0.0).astype(float) - (
                 (-x + 2 * s * N - N + displacement) > 0.0
             ).astype(float)
-            if negative_position_indices.size and negative_k_indices.size:
-                index = np.ix_(negative_position_indices, negative_k_indices)
-                result[index] += (R ** (s + 1) * left_window)[index]
-                result[index] += (R**s * right_window)[index]
+            if np.any(negative):
+                result[negative] += R ** (s + 1) * left_window[negative]
+                result[negative] += R**s * right_window[negative]
 
-        # The branch supports are now explicit. The cap only handles
-        # coincident image-boundary points and floating-point roundoff; it is
-        # not used to combine the k>0 and k<0 branches over the full grid.
         return np.clip(result, 0.0, 1.0)
 
     def occupation(self, x: float, time: float) -> np.ndarray:

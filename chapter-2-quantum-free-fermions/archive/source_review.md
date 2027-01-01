@@ -58,12 +58,3 @@ Log-Log Scale Current vs time Hopping (GHD).py
 Particle Number vs time Conformal Defect.py
 Power law decay.py
 ```
-
-
-## GHD phase-space support correction
-
-The original scripts evaluated both \(x<0\) momentum-branch expressions over the full signed momentum grid and then clipped the combined array to \([0,1]\). The canonical implementation now applies the first image sum on \(k\geq0\) and the reflected terms on \(k<0\), following the branch decomposition in the paper's main-text equation. The final cap remains only as a safeguard for coincident image-boundary grid points and floating-point effects.
-
-The Poisson-summed Appendix A expression (A20) also requires a separate indicator on each exponential term. The finite image-sum implementation already expresses the occupied support through Heaviside-window differences; it does not evaluate the uncorrected Poisson-summed closed form. See `../docs/appendix-a-support-indicators.md`.
-
-For the thesis parameter set, the branch-resolved occupations agree with the previously clipped implementation on the Chapter 2 spatial domain and reference time grid. The microscopic correlation-matrix calculation and its density-defect fitted exponent are independent of this GHD correction.
