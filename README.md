@@ -32,7 +32,7 @@ Each chapter folder contains topic-level folders for figures, source code, and (
 
 The computational work uses Python for numerical calculations and visualisation, with scientific-Python tools such as NumPy, SciPy, Matplotlib, and Numba where appropriate. Mathematica notebooks are used for selected symbolic and analytical calculations.
 
-The final dependency list, parameter choices, and run instructions will be documented alongside the corresponding scripts as each calculation is reviewed.
+Dependency lists, parameter choices, and run instructions are documented alongside the chapter-specific scripts and README files as each calculation is reviewed.
 
 ## Repository status
 
