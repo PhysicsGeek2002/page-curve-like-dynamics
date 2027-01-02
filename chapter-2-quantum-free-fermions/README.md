@@ -60,6 +60,20 @@ The exact subsystem entropy is compared with the subsystem and reservoir Yang–
 
 Exact microscopic and GHD current plots are collected for all three defects, showing the Page-time plateau and defect-dependent late-time decay. The current convention and reproduction instructions are documented in [Current dynamics](current-dynamics/README.md).
 
+## Defect Hamiltonians
+
+The defect is located between sites $0$ and $1$. Away from the junction, every nearest-neighbour bond has $h_{i,i+1}=h_{i+1,i}=-g$. The defect-specific matrix elements are:
+
+| Defect | Junction hopping | On-site terms at sites $0,1$ |
+|---|---|---|
+| Conformal | $h_{0,1}=h_{1,0}=-g_c$ | $h_{0,0}=+\sqrt{g^2-g_c^2}$; $h_{1,1}=-\sqrt{g^2-g_c^2}$ |
+| Hopping | $h_{0,1}=h_{1,0}=-g_c$ | $h_{0,0}=h_{1,1}=0$ |
+| Density | $h_{0,1}=h_{1,0}=-g$ | $h_{0,0}=h_{1,1}=g_c$ |
+
+Thus, for the density defect, $g_c$ sets the on-site potential and does **not** change the hopping across the junction. This distinction also determines the current prefactor: $2g_c$ for conformal and hopping defects, but $2g$ for the density defect.
+
+The single-particle Hamiltonian is $\hat H=\sum_{i,j}h_{i,j}\hat c_i^\dagger\hat c_j$, with the bulk matrix elements as stated above and the corresponding defect entries in the table.
+
 ## Model and numerical method
 
 The bulk single-particle dispersion and group velocity are
