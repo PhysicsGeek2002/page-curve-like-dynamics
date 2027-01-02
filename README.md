@@ -36,7 +36,7 @@ Dependency lists, parameter choices, and run instructions are documented alongsi
 
 ## Repository status
 
-Chapter 2 is populated with consolidated Python implementations, original thesis figure exports, archived source material, regression tests, and reproduction instructions. Newly generated plotting outputs are kept local and are not presented as thesis figures. Chapters 3 and 4 and the supplementary Mathematica material remain works in progress and will be improved incrementally.
+Chapter 2 is populated with consolidated Python implementations, original thesis figure exports, archived source material, regression tests, and reproduction instructions. The original thesis figure exports remain unchanged; supplementary exact and GHD current plots are presented separately in the Chapter 2 current-dynamics section. Optional diagnostic plotting outputs are kept local. Chapters 3 and 4 and the supplementary Mathematica material remain works in progress and will be improved incrementally.
 
 ## Attribution and use
 
